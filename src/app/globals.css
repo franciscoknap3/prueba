@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-surface text-ink antialiased; font-feature-settings: "ss01", "cv11"; }
+  :focus-visible { @apply outline-none ring-2 ring-accent-primary ring-offset-2 ring-offset-surface; }
+  h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
+  input, select, textarea { font-size: 16px; } /* evita zoom en iOS */
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 h-11 text-[15px] font-semibold transition-[transform,background-color,box-shadow,opacity] duration-200 ease-out active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-accent-primary text-white hover:bg-accent-primary-hover shadow-card; }
+  .btn-secondary { @apply btn bg-surface-elevated text-ink border border-border-subtle hover:border-border-strong; }
+  .btn-ghost { @apply btn bg-transparent text-ink-muted hover:text-ink hover:bg-surface-sunken; }
+  .card { @apply rounded-2xl bg-surface-elevated border border-border-subtle shadow-card; }
+  .field { @apply w-full h-12 rounded-xl border border-border-subtle bg-surface-elevated px-3.5 text-ink placeholder:text-ink-faint transition-colors duration-150 ease-out focus:border-accent-primary focus:outline-none focus:ring-2 focus:ring-accent-primary/20; }
+  .label { @apply block text-[13px] font-medium text-ink-muted mb-1.5; }
+  .skeleton { @apply relative overflow-hidden rounded-xl bg-surface-sunken; }
+  .skeleton::after { content: ""; @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/60 to-transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
